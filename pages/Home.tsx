@@ -1,12 +1,17 @@
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import { HashRouter } from 'react-router-dom' // Change this line
+import App from './App'
+import './index.css'
 
-import React from 'react';
-import { ArrowUpRight, Star, ShoppingBag, Plus, Sparkles, ArrowRight, Twitter, Instagram, Linkedin } from 'lucide-react';
-import { useStore } from '../components/StoreContext';
-import { Category } from '../types';
-
-interface HomeProps {
-  onNavigate: (page: string, params?: any) => void;
-}
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    {/* Use HashRouter instead of BrowserRouter */}
+    <HashRouter>
+      <App />
+    </HashRouter>
+  </React.StrictMode>,
+)
 
 const Home: React.FC<HomeProps> = ({ onNavigate }) => {
   const { products } = useStore();
