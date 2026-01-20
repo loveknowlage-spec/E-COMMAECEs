@@ -15,14 +15,15 @@ export default defineConfig(({ mode }) => {
       'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
       'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY),
     },
-    base: "/E-eCommerce/", 
+    // Fixed: Must match your repository name exactly
+    base: "/E-COMMAECEs/",
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
       },
     },
     build: {
-      chunkSizeWarningLimit: 1000, // Optional: hides the large chunk warning
+      chunkSizeWarningLimit: 1000,
     },
   };
 });
